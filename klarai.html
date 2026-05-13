@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klar AI | Next-Gen Artificial Intelligence</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary: #8a2be2;
+            --primary-glow: rgba(138, 43, 226, 0.7);
+            --secondary: #00f0ff;
+            --bg-color: #050505;
+            --surface-color: rgba(15, 15, 20, 0.4);
+            --surface-border: rgba(255, 255, 255, 0.15);
+            --text-main: #ffffff;
+            --text-muted: #d0d0d0;
+            --danger: #ff3366;
+            --success: #00cc66;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            /* User Background Image added here */
+            background-color: var(--bg-color);
+            background-image: url('arkaplan.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Dark Overlay to make text readable over the background image */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.8) 0%, rgba(10, 10, 30, 0.6) 100%);
+            z-index: -1;
+        }
+
+        /* Main App Views */
+        #main-site {
+            display: block;
+        }
+
+        #admin-dashboard {
+            display: none;
+            min-height: 100vh;
+            background: rgba(0, 0, 0, 0.9);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navbar */
+        nav {
+            padding: 30px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: white;
+            text-shadow: 0 0 20px var(--primary-glow);
+            text-decoration: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 50px 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(3.5rem, 8vw, 6rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, #a0d8ef);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: clamp(1.2rem, 2vw, 1.4rem);
+            color: #e0e0e0;
+            max-width: 750px;
+            margin-bottom: 50px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(45deg, var(--primary), #5a189a);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px var(--primary-glow);
+            backdrop-filter: blur(5px);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 50px rgba(138, 43, 226, 0.9);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 60px;
+            color: white;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background: rgba(20, 20, 30, 0.4);
+            border: 1px solid var(--surface-border);
+            border-radius: 24px;
+            padding: 50px 40px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transition: all 0.4s ease;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            border-color: var(--secondary);
+            background: rgba(0, 240, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        .card i {
+            font-size: 3.5rem;
+            color: var(--secondary);
+            margin-bottom: 25px;
+            filter: drop-shadow(0 0 15px rgba(0, 240, 255, 0.6));
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Modals (Registration & Admin) */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal {
+            background: rgba(15, 15, 25, 0.75);
+            padding: 50px;
+            border-radius: 24px;
+            border: 1px solid var(--surface-border);
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+            position: relative;
+            transform: scale(0.9);
+            animation: scaleUp 0.3s ease forwards;
+        }
+
+        @keyframes scaleUp {
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 2rem;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: white;
+        }
+
+        .error-msg {
+            color: var(--danger);
+            font-size: 0.9rem;
+            display: none;
+            margin-bottom: 15px;
+        }
+
+        /* Form Styles inside Modal */
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+        }
+
+        .form-container p {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: #e0e0e0;
+        }
+
+        .input-group input,
+        .input-group textarea,
+        .input-group select {
+            width: 100%;
+            padding: 16px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--surface-border);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus,
+        .input-group select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px var(--primary-glow);
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .input-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            margin-top: 10px;
+            font-size: 1.1rem;
+            border-radius: 12px;
+        }
+
+        #successMessage {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid var(--secondary);
+            border-radius: 16px;
+            margin-top: 20px;
+        }
+
+        #successMessage i {
+            font-size: 4rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--surface-border);
+            padding: 50px 0;
+            text-align: center;
+            margin-top: 50px;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .social-links {
+            margin-bottom: 25px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 1.3rem;
+            margin: 0 10px;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid var(--surface-border);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px var(--primary-glow);
+            border-color: var(--primary);
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .admin-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .admin-link:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* Admin Dashboard UI */
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: rgba(0, 0, 0, 0.8);
+            border-right: 1px solid var(--surface-border);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            margin-top: 40px;
+            flex-grow: 1;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 15px;
+        }
+
+        .sidebar-menu a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .sidebar-menu a i {
+            width: 30px;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: var(--primary-glow);
+            color: white;
+            border: 1px solid var(--primary);
+        }
+
+        .logout-btn {
+            color: var(--danger);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            font-weight: 600;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--surface-color);
+            border: 1px solid var(--surface-border);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-card h3 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+        }
+
+        .stat-card p {
+            color: var(--text-muted);
+        }
+
+        .data-panel {
+            background: var(--surface-color);
+            border: 1px solid var(--surface-border);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .data-panel h2 {
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--surface-border);
+            padding-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--surface-border);
+        }
+
+        th {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge.green {
+            background: rgba(0, 204, 102, 0.2);
+            color: var(--success);
+        }
+
+        .badge.yellow {
+            background: rgba(255, 204, 0, 0.2);
+            color: #ffcc00;
+        }
+
+        /* Admin Action Button */
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            background: var(--surface-border);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-small:hover {
+            background: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 20px;
+                border-right: none;
+                border-bottom: 1px solid var(--surface-border);
+            }
+
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+                margin-top: 20px;
+            }
+
+            .sidebar-menu li {
+                margin-right: 10px;
+                margin-bottom: 0;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .modal {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Dark Overlay to ensure content is readable over mountain image -->
+    <div class="bg-overlay"></div>
+
+    <!-- MAIN PUBLIC SITE -->
+    <div id="main-site">
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">Klar AI</a>
+                <button class="btn-small"
+                    style="background: rgba(255,255,255,0.1); border: 1px solid var(--surface-border); color: white; padding: 8px 18px; border-radius: 20px; cursor:pointer;"
+                    onclick="openEarlyAccessModal()">Early Access Login</button>
+            </nav>
+
+            <header class="hero">
+                <h1>Intelligence, <br>Reimagined.</h1>
+                <p>This site will be launched soon. Get ready to ask anything, learn everything, and simplify your life
+                    with human-like reasoning. Applicable in healthcare, finance, automotive, and everyday life.</p>
+                <button class="btn" onclick="openRegModal()">Join the Waitlist</button>
+            </header>
+
+            <section class="features" id="features">
+                <h2 class="section-title">What You Can Do</h2>
+                <div class="grid">
+                    <div class="card">
+                        <i class="fa-solid fa-brain"></i>
+                        <h3>Learn New Things</h3>
+                        <p>Expand your knowledge base instantly. Ask complex questions and get easy-to-understand
+                            answers tailored to your learning pace.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+                        <h3>Get Instant Information</h3>
+                        <p>Curious about a topic? Dive deep into any subject with comprehensive, accurate, and
+                            up-to-date insights.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <h3>Exam Preparation</h3>
+                        <p>Your personal tutor. Generate quizzes, summarize long texts, and master your subjects before
+                            the big day.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fa-solid fa-laptop-code"></i>
+                        <h3>Write & Debug Code</h3>
+                        <p>Accelerate your development. Generate code snippets, find bugs, and learn new programming
+                            languages effortlessly.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fa-solid fa-file-lines"></i>
+                        <h3>Create Summaries</h3>
+                        <p>Too long; didn't read? Paste articles, reports, or books and get concise summaries
+                            highlighting the key points.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <footer>
+            <div class="social-links">
+                <a href="https://www.facebook.com" target="_blank" title="Facebook"><i
+                        class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com" target="_blank" title="Instagram"><i
+                        class="fa-brands fa-instagram"></i></a>
+            </div>
+            <p class="footer-text">&copy; 2026 Klar AI. All rights reserved.</p>
+            <br>
+            <a href="#" class="admin-link" onclick="openAdminModal()">Admin Login</a>
+        </footer>
+    </div>
+
+    <!-- EARLY ACCESS MODAL -->
+    <div class="modal-overlay" id="earlyAccessModal">
+        <div class="modal form-container">
+            <span class="modal-close" onclick="closeEarlyAccessModal()">&times;</span>
+            <h2>Early Access Login</h2>
+            <p>Klar AI erken erişim hakkı kazanan kullanıcılar içindir.</p>
+
+            <form id="earlyAccessForm">
+                <div class="input-group">
+                    <label for="ea-email">Kayıtlı E-posta Adresiniz</label>
+                    <input type="email" id="ea-email" required>
+                </div>
+                <div class="error-msg" id="ea-error" style="display:none; color: var(--danger); margin-bottom: 15px;">
+                    Erişim izni bulunamadı veya beklemedesiniz.</div>
+                <button type="submit" class="btn submit-btn" id="ea-submit-btn">Giriş Yap</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- AI CHATBOT VIEW (Hidden by default) -->
+    <div id="ai-chatbot-view"
+        style="display: none; height: 100vh; background: var(--bg-color); color: white; position: relative; z-index: 5;">
+        <!-- TOS OVERLAY -->
+        <div id="tos-overlay"
+            style="display: none; position: absolute; inset: 0; background: rgba(0,0,0,0.95); z-index: 10; flex-direction: column; justify-content: center; align-items: center; padding: 20px;">
+            <div
+                style="background: rgba(15,15,20,0.9); border: 1px solid var(--surface-border); border-radius: 20px; padding: 40px; max-width: 600px; text-align: center; backdrop-filter: blur(10px);">
+                <h2 style="margin-bottom: 20px;">Kullanıcı ve Gizlilik Sözleşmesi</h2>
+                <div id="tos-text-display"
+                    style="height: 200px; overflow-y: auto; background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; margin-bottom: 20px; text-align: left; font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; white-space: pre-wrap;">
+                    Yükleniyor...
+                </div>
+                <label
+                    style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 20px; cursor: pointer;">
+                    <input type="checkbox" id="tos-agree-checkbox"
+                        onchange="document.getElementById('tos-btn').disabled = !this.checked"> Okudum ve onaylıyorum
+                </label>
+                <button class="btn" onclick="acceptTOS()" id="tos-btn" disabled style="width: 100%;">Kabul Et ve Devam
+                    Et</button>
+            </div>
+        </div>
+
+        <div class="bg-overlay" style="z-index: -1;"></div>
+
+        <div style="display: flex; width: 100%; height: 100%;">
+            <!-- Sidebar -->
+            <div
+                style="width: 260px; background: rgba(0,0,0,0.7); border-right: 1px solid var(--surface-border); display: flex; flex-direction: column; padding: 10px; backdrop-filter: blur(10px);">
+                <button class="btn-small"
+                    style="background: transparent; border: 1px solid var(--surface-border); width: 100%; text-align: left; padding: 12px; border-radius: 8px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;"
+                    onclick="document.getElementById('chatWindow').innerHTML = '<div style=\'align-self: flex-start; background: rgba(255,255,255,0.05); padding: 15px 25px; border-radius: 20px; border-bottom-left-radius: 5px; max-width: 70%; border: 1px solid var(--surface-border); backdrop-filter: blur(10px);\'><p>Yeni bir sohbete başladınız. Nasıl yardımcı olabilirim?</p></div>'"><i
+                        class="fa-solid fa-plus"></i> Yeni Sohbet</button>
+
+                <div style="flex: 1; overflow-y: auto;">
+                    <p style="color: var(--text-muted); font-size: 0.8rem; padding: 10px;">Geçmiş Sohbetler</p>
+                    <div
+                        style="padding: 10px; background: rgba(255,255,255,0.05); border-radius: 8px; cursor: pointer; margin-bottom: 5px; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                        Klar AI Neler Yapabilir?</div>
+                </div>
+
+                <button class="btn-small"
+                    style="background: rgba(255,255,255,0.1); width: 100%; margin-bottom: 10px; text-align: left; padding: 10px;"
+                    onclick="document.getElementById('feedbackModal').style.display='flex'"><i
+                        class="fa-solid fa-comment-dots"></i> Geri Bildirim Gönder</button>
+                <button class="btn-small"
+                    style="background: rgba(255,51,102,0.2); color: var(--danger); width: 100%; text-align: left; padding: 10px;"
+                    onclick="logoutChatbot()"><i class="fa-solid fa-right-from-bracket"></i> Çıkış Yap</button>
+            </div>
+
+            <!-- Main Chat Area -->
+            <div style="flex: 1; display: flex; flex-direction: column; position: relative;">
+                <div
+                    style="padding: 15px 20px; border-bottom: 1px solid var(--surface-border); display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.3);">
+                    <div class="logo" style="font-size: 20px;">Klar AI <span
+                            style="font-size: 12px; font-weight: normal; color: var(--secondary); border: 1px solid var(--secondary); padding: 2px 6px; border-radius: 10px; margin-left: 5px;">Beta</span>
+                    </div>
+                </div>
+
+                <div style="flex: 1; overflow-y: auto; padding: 40px; display: flex; flex-direction: column; gap: 20px; max-width: 900px; margin: 0 auto; width: 100%;"
+                    id="chatWindow">
+                    <div
+                        style="align-self: flex-start; background: rgba(255,255,255,0.05); padding: 15px 25px; border-radius: 20px; border-bottom-left-radius: 5px; max-width: 70%; border: 1px solid var(--surface-border); backdrop-filter: blur(10px);">
+                        <p>Merhaba! Ben Klar AI. Erken erişim programına hoş geldiniz. Size nasıl yardımcı olabilirim?
+                        </p>
+                    </div>
+                </div>
+
+                <div style="padding: 20px; max-width: 900px; margin: 0 auto; width: 100%;">
+                    <form id="chatForm" style="display: flex; gap: 15px; position: relative;">
+                        <input type="text" id="chatInput" placeholder="Klar AI'a bir mesaj gönder..."
+                            style="flex: 1; padding: 18px 25px; border-radius: 30px; border: 1px solid var(--surface-border); background: rgba(255,255,255,0.05); color: white; font-size: 1rem; outline: none; transition: 0.3s; padding-right: 60px;">
+                        <button type="submit"
+                            style="position: absolute; right: 5px; top: 5px; width: 45px; height: 45px; border-radius: 50%; border: none; background: var(--primary); color: white; font-size: 1.2rem; cursor: pointer; transition: 0.3s;"><i
+                                class="fa-solid fa-arrow-up"></i></button>
+                    </form>
+                    <p style="text-align: center; color: var(--text-muted); font-size: 0.75rem; margin-top: 10px;">Klar
+                        AI hata yapabilir. Önemli bilgileri doğrulayın.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FEEDBACK MODAL -->
+    <div class="modal-overlay" id="feedbackModal">
+        <div class="modal form-container" style="background: rgba(15,15,20,0.95); backdrop-filter: blur(10px);">
+            <span class="modal-close"
+                onclick="document.getElementById('feedbackModal').style.display='none'">&times;</span>
+            <h2>Geri Bildirim Gönder</h2>
+            <p>Klar AI hakkındaki düşünceleriniz bizim için çok değerli.</p>
+            <form id="feedbackForm">
+                <textarea id="feedbackText" required placeholder="Görüş, öneri veya hata bildirimi..."
+                    style="width: 100%; height: 120px; background: rgba(0,0,0,0.5); border: 1px solid var(--surface-border); color: white; padding: 15px; border-radius: 10px; resize: vertical; outline: none; margin-bottom: 15px;"></textarea>
+                <button type="submit" class="btn submit-btn" id="feedback-submit-btn">Gönder</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- REGISTRATION MODAL (Opens in the center) -->
+    <div class="modal-overlay" id="regModal">
+        <div class="modal form-container">
+            <span class="modal-close" onclick="closeRegModal()">&times;</span>
+            <h2>Pre-Registration</h2>
+            <p>Be the first to experience Klar AI when we launch.</p>
+
+            <form id="waitlistForm">
+                <div class="input-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="John Doe" required>
+                </div>
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="discountCode">İndirim / Davet Kodu (Opsiyonel)</label>
+                    <input type="text" id="discountCode" name="discountCode" placeholder="Örn: KLAR50">
+                </div>
+                <div class="input-group">
+                    <label for="suggestions">Any Suggestions? (Optional)</label>
+                    <textarea id="suggestions" name="suggestions"
+                        placeholder="What features would you love to see?"></textarea>
+                </div>
+                <button type="submit" class="btn submit-btn">Secure My Spot</button>
+            </form>
+
+            <div id="successMessage">
+                <i class="fa-solid fa-circle-check"></i>
+                <h3>You're on the list!</h3>
+                <p>Thank you for pre-registering. We'll notify you as soon as Klar AI is ready.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN LOGIN MODAL -->
+    <div class="modal-overlay" id="adminModal">
+        <div class="modal form-container">
+            <span class="modal-close" onclick="closeAdminModal()">&times;</span>
+            <h2 style="margin-bottom: 20px;">Admin Panel</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
+                Warning: This is a static UI simulation. Real authentication requires a backend server.
+            </p>
+            <div class="error-msg" id="adminError">Invalid email or password.</div>
+            <form id="adminLoginForm">
+                <div class="input-group">
+                    <label>Admin Email</label>
+                    <input type="email" id="adminEmail" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="adminPass" required>
+                </div>
+                <button type="submit" class="btn submit-btn">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD (Hidden by default) -->
+    <div id="admin-dashboard">
+        <div class="dashboard-layout">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="logo" style="font-size: 24px;">Klar AI Admin</div>
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="active" onclick="switchTab('tab-overview', this)"><i
+                                class="fa-solid fa-chart-pie"></i> Overview</a></li>
+                    <li><a href="#" onclick="switchTab('tab-overview', this)"><i class="fa-solid fa-users"></i>
+                            Pre-Registrations</a></li>
+                    <li><a href="#" onclick="switchTab('tab-discount-codes', this)"><i class="fa-solid fa-ticket"></i>
+                            İndirim / Davet</a></li>
+                    <li><a href="#" onclick="switchTab('tab-servers', this)"><i class="fa-solid fa-server"></i>
+                            Servers</a></li>
+                    <li><a href="#" onclick="switchTab('tab-admin-roles', this)"><i
+                                class="fa-solid fa-shield-halved"></i> Admin Roles</a></li>
+                    <li><a href="#" onclick="switchTab('tab-feedbacks', this)"><i class="fa-solid fa-comment-dots"></i>
+                            Geri Bildirimler</a></li>
+                    <li><a href="#" onclick="switchTab('tab-site-code', this)"><i class="fa-solid fa-code"></i> Site
+                            Code</a></li>
+                </ul>
+                <div class="logout-btn" onclick="logoutAdmin()">
+                    <i class="fa-solid fa-right-from-bracket" style="margin-right: 10px;"></i> Logout
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="main-content">
+                <div id="tab-overview" class="admin-tab" style="display: block;">
+                    <div class="admin-header">
+                        <div>
+                            <h1 style="color: white; font-size: 2.5rem;">Dashboard Overview</h1>
+                            <p style="color: var(--text-muted);">Welcome back, Seyit Ahmet!</p>
+                        </div>
+                        <div>
+                            <button class="btn-small" style="padding: 12px 20px;"
+                                onclick="btnFeedback(this, 'Veriler İndirildi')"><i class="fa-solid fa-download"></i>
+                                Export Data</button>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3 id="totalRegs">0</h3>
+                            <p>Total Pre-Registrations</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="grantedRegs">0</h3>
+                            <p>Early Access Granted</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 style="color: var(--success);">Online</h3>
+                            <p>Server Status</p>
+                        </div>
+                    </div>
+
+                    <!-- Pre-Registrations Table -->
+                    <div class="data-panel">
+                        <h2 style="color: white;">Recent Pre-Registrations</h2>
+                        <div style="overflow-x: auto;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="preRegTableBody">
+                                    <tr>
+                                        <td colspan="4"
+                                            style="text-align: center; color: var(--text-muted); padding: 30px;">Henüz
+                                            kayıt bulunmamaktadır.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div> <!-- End tab-overview -->
+
+                <div id="tab-admin-roles" class="admin-tab" style="display: none;">
+                    <div class="admin-header">
+                        <div>
+                            <h1 style="color: white; font-size: 2.5rem;">Admin Roles</h1>
+                            <p style="color: var(--text-muted);">Sistem yöneticilerini ve yetkilerini yönetin.</p>
+                        </div>
+                    </div>
+                    <!-- Admin Roles Panel -->
+                    <div class="data-panel">
+                        <h2 style="color: white;">Admin Roles & Permissions</h2>
+                        <div style="overflow-x: auto;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Admin Email</th>
+                                        <th>Role Level</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>seyitahmetocal2@gmail.com</td>
+                                        <td>Super Admin (Full Access)</td>
+                                        <td>-</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div style="margin-top: 30px;">
+                            <h3 style="margin-bottom: 15px; color: white;">Add New Admin</h3>
+                            <form style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
+                                <input type="email" placeholder="New admin email"
+                                    style="padding: 12px; border-radius: 8px; background: rgba(0,0,0,0.5); border: 1px solid var(--surface-border); color: white; min-width: 250px;">
+                                <select
+                                    style="padding: 12px; border-radius: 8px; background: rgba(0,0,0,0.5); border: 1px solid var(--surface-border); color: white;">
+                                    <option value="limited">Limited Admin (View Only)</option>
+                                    <option value="full">Full Admin</option>
+                                </select>
+                                <button type="button" class="btn-small"
+                                    style="padding: 12px 25px; background: var(--primary);"
+                                    onclick="btnFeedback(this, 'Yetki Verildi')">Add Admin</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-feedbacks" class="admin-tab" style="display: none;">
+                    <div class="admin-header">
+                        <div>
+                            <h1 style="color: white; font-size: 2.5rem;">Geri Bildirimler</h1>
+                            <p style="color: var(--text-muted);">Kullanıcıların gönderdiği görüş, öneri ve hata
+                                bildirimleri.</p>
+                        </div>
+                    </div>
+                    <div class="data-panel">
+                        <h2 style="color: white;">Gelen Bildirimler</h2>
+                        <div style="overflow-x: auto;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Tarih</th>
+                                        <th>Mesaj</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="feedbacksTableBody">
+                                    <tr>
+                                        <td colspan="2"
+                                            style="text-align: center; color: var(--text-muted); padding: 30px;">Henüz
+                                            geri bildirim bulunmamaktadır.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div> <!-- End tab-overview -->
+
+                <div id="tab-discount-codes" class="admin-tab" style="display: none;">
+                    <div class="admin-header">
+                        <div>
+                            <h1 style="color: white; font-size: 2.5rem;">İndirim ve Davet Kodları</h1>
+                            <p style="color: var(--text-muted);">Kullanıcıların erken erişime katılabilmesi için davet
+                                kodları.</p>
+                        </div>
+                    </div>
+
+                    <div class="data-panel" style="margin-bottom: 30px;">
+                        <h3 style="color: white; margin-bottom: 15px;">Yeni Kod Oluştur</h3>
+                        <form id="addDiscountForm" style="display: flex; gap: 15px; flex-wrap: wrap;">
+                            <input type="text" id="newDiscountCode" placeholder="Kod (örn: KLAR50)" required
+                                style="padding: 12px; border-radius: 8px; background: rgba(0,0,0,0.5); border: 1px solid var(--surface-border); color: white; min-width: 200px;">
+                            <input type="number" id="newDiscountUses" placeholder="Kullanım Limiti" required
+                                style="padding: 12px; border-radius: 8px; background: rgba(0,0,0,0.5); border: 1px solid var(--surface-border); color: white; min-width: 150px;">
+                            <button type="submit" class="btn-small"
+                                style="background: var(--primary); padding: 12px 25px;"><i class="fa-solid fa-plus"></i>
+                                Ekle</button>
+                        </form>
+                    </div>
+
+                    <div class="data-panel">
+                        <h2 style="color: white;">Aktif Kodlar</h2>
+                        <div style="overflow-x: auto;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Kod</th>
+                                        <th>Kullanım Limiti</th>
+                                        <th>Kullanan Kişi Sayısı</th>
+                                        <th>İşlem</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="discountCodesTableBody">
+                                    <tr>
+                                        <td colspan="3" style="text-align:center; color: var(--text-muted);">
+                                            Yükleniyor...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-servers" class="admin-tab" style="display: none;">
+                    <div class="admin-header">
+                        <div>
+                            <h1 style="color: white; font-size: 2.5rem;">Sunucu Durumları</h1>
+                            <p style="color: var(--text-muted);">Yapay zeka ve veritabanı düğümlerinin canlı takibi.</p>
+                        </div>
+                        <button class="btn-small" style="padding: 12px 25px;"
+                            onclick="btnFeedback(this, 'Sunucular Yenilendi')"><i class="fa-solid fa-rotate"></i> Tümünü
+                            Yenile</button>
+                    </div>
+
+                    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                        <div class="data-panel" style="margin-bottom: 0;">
+                            <div
+                                style="display:flex; justify-content: space-between; align-items:center; margin-bottom: 20px;">
+                                <h3 style="color: white;"><i class="fa-solid fa-server"
+                                        style="color: var(--secondary); margin-right:10px;"></i> AI Inference Node-1
+                                </h3>
+                                <span class="badge green">Sağlıklı</span>
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <div
+                                    style="display:flex; justify-content:space-between; font-size:0.9rem; color:var(--text-muted); margin-bottom:5px;">
+                                    <span>CPU Yükü</span> <span>45%</span>
+                                </div>
+                                <div
+                                    style="width:100%; height:8px; background:rgba(255,255,255,0.1); border-radius:4px;">
+                                    <div
+                                        style="width:45%; height:100%; background:var(--secondary); border-radius:4px;">
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 25px;">
+                                <div
+                                    style="display:flex; justify-content:space-between; font-size:0.9rem; color:var(--text-muted); margin-bottom:5px;">
+                                    <span>RAM Kullanımı</span> <span>18GB / 32GB</span>
+                                </div>
+                                <div
+                                    style="width:100%; height:8px; background:rgba(255,255,255,0.1); border-radius:4px;">
+                                    <div style="width:56%; height:100%; background:var(--primary); border-radius:4px;">
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn-small" style="width:100%; background:rgba(255,255,255,0.05);"
+                                onclick="btnFeedback(this, 'Yeniden Başlatıldı')">Yeniden Başlat</button>
+                        </div>
+
+                        <div class="data-panel" style="margin-bottom: 0;">
+                            <div
+                                style="display:flex; justify-content: space-between; align-items:center; margin-bottom: 20px;">
+                                <h3 style="color: white;"><i class="fa-solid fa-database"
+                                        style="color: var(--secondary); margin-right:10px;"></i> Firebase Realtime DB
+                                </h3>
+                                <span id="firebaseStatus" class="badge yellow">Bağlanıyor...</span>
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <div
+                                    style="display:flex; justify-content:space-between; font-size:0.9rem; color:var(--text-muted); margin-bottom:5px;">
+                                    <span>Gecikme (Latency)</span> <span id="firebaseLatency">-- ms</span>
+                                </div>
+                                <div
+                                    style="width:100%; height:8px; background:rgba(255,255,255,0.1); border-radius:4px;">
+                                    <div id="firebaseLatencyBar"
+                                        style="width:10%; height:100%; background:var(--secondary); border-radius:4px; transition: 0.3s;">
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 25px;">
+                                <div
+                                    style="display:flex; justify-content:space-between; font-size:0.9rem; color:var(--text-muted); margin-bottom:5px;">
+                                    <span>Son Senkronizasyon</span> <span id="firebaseSyncTime">Şimdi</span>
+                                </div>
+                                <div
+                                    style="width:100%; height:8px; background:rgba(255,255,255,0.1); border-radius:4px;">
+                                    <div style="width:100%; height:100%; background:var(--success); border-radius:4px;">
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn-small" style="width:100%; background:rgba(255,255,255,0.05);"
+                                onclick="btnFeedback(this, 'Bağlantı Test Edildi')">Bağlantıyı Sına</button>
+                        </div>
+
+                        <div class="data-panel" style="margin-bottom: 0;">
+                            <div
+                                style="display:flex; justify-content: space-between; align-items:center; margin-bottom: 20px;">
+                                <h3 style="color: white;"><i class="fa-solid fa-cloud"
+                                        style="color: var(--danger); margin-right:10px;"></i> Edge Gateway</h3>
+                                <span class="badge"
+                                    style="background: rgba(255,51,102,0.2); color: var(--danger);">Uyarı</span>
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <div
+                                    style="display:flex; justify-content:space-between; font-size:0.9rem; color:var(--text-muted); margin-bottom:5px;">
+                                    <span>Gecikme (Latency)</span> <span style="color:var(--danger)">240ms</span>
+                                </div>
+                                <div
+                                    style="width:100%; height:8px; background:rgba(255,255,255,0.1); border-radius:4px;">
+                                    <div style="width:85%; height:100%; background:var(--danger); border-radius:4px;">
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 25px;">
+                                <div
+                                    style="display:flex; justify-content:space-between; font-size:0.9rem; color:var(--text-muted); margin-bottom:5px;">
+                                    <span>Ağ Trafiği</span> <span>4.2 Gbps</span>
+                                </div>
+                                <div
+                                    style="width:100%; height:8px; background:rgba(255,255,255,0.1); border-radius:4px;">
+                                    <div style="width:70%; height:100%; background:var(--primary); border-radius:4px;">
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn-small" style="width:100%; background:rgba(255,255,255,0.05);"
+                                onclick="btnFeedback(this, 'Loglar Temiz')">Logları İncele</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-site-code" class="admin-tab" style="display: none;">
+                    <div class="admin-header">
+                        <div>
+                            <h1 style="color: white; font-size: 2.5rem;">Site Kaynak Kodları</h1>
+                            <p style="color: var(--text-muted);">Ana sayfa ve yapılandırma ayarlarını canlı olarak
+                                düzenleyin.</p>
+                        </div>
+                        <button class="btn-small"
+                            style="background: var(--success); color: #000; padding: 12px 25px; font-weight:bold;"
+                            onclick="btnFeedback(this, 'Kodlar Kaydedildi')"><i class="fa-solid fa-floppy-disk"></i>
+                            Değişiklikleri Kaydet</button>
+                    </div>
+
+                    <div class="data-panel"
+                        style="padding: 0; overflow: hidden; display: flex; flex-direction: column;">
+                        <div
+                            style="background: rgba(0,0,0,0.8); padding: 10px 20px; display: flex; gap: 10px; border-bottom: 1px solid var(--surface-border);">
+                            <span style="color: var(--secondary); font-family: monospace; font-size: 0.9rem;"><i
+                                    class="fa-brands fa-html5"></i> index.html</span>
+                            <span style="color: var(--text-muted); font-family: monospace; font-size: 0.9rem;"><i
+                                    class="fa-brands fa-css3"></i> style.css</span>
+                        </div>
+                        <textarea id="siteCodeArea"
+                            style="width: 100%; height: 400px; background: rgba(15,15,20,0.9); border: none; color: #a0d8ef; font-family: 'Courier New', Courier, monospace; padding: 20px; font-size: 1rem; resize: vertical; outline: none;"
+                            spellcheck="false">
+<!-- Klar AI Landing Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Klar AI | Geleceğin Yapay Zekası</title>
+  <style>
+    :root {
+      --primary: #8a2be2;
+      --secondary: #00f0ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>Intelligence, Reimagined.</h1>
+  </div>
+</body>
+</html></textarea>
+                    </div>
+
+                    <div class="data-panel" style="margin-top: 30px;">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <h2 style="color: white;">Kullanıcı Sözleşmesi (TOS) Metni</h2>
+                            <button class="btn-small" style="background: var(--primary);" onclick="saveTOS(this)"><i
+                                    class="fa-solid fa-floppy-disk"></i> Sözleşmeyi Kaydet</button>
+                        </div>
+                        <textarea id="adminTosArea"
+                            style="width: 100%; height: 200px; background: rgba(0,0,0,0.5); border: 1px solid var(--surface-border); color: white; padding: 15px; border-radius: 10px; resize: vertical; outline: none;"
+                            placeholder="Sözleşme metnini buraya girin..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase Compat -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script>
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAZiX8qSYLudHdtBORI7fhIHvrvBRnIQiQ",
+            authDomain: "klar-ai-1b133.firebaseapp.com",
+            databaseURL: "https://klar-ai-1b133-default-rtdb.firebaseio.com",
+            projectId: "klar-ai-1b133",
+            storageBucket: "klar-ai-1b133.firebasestorage.app",
+            messagingSenderId: "31251870630",
+            appId: "1:31251870630:web:d93d2ea587717c5c6a9567",
+            measurementId: "G-BSJZL5EY8Z"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+    </script>
+
+    <script>
+        // --- REGISTRATION MODAL LOGIC ---
+        function openRegModal() {
+            document.getElementById('regModal').style.display = 'flex';
+            // Reset form if it was submitted before
+            document.getElementById('waitlistForm').style.display = 'block';
+            document.getElementById('successMessage').style.display = 'none';
+            const submitBtn = document.querySelector('#waitlistForm .submit-btn');
+            submitBtn.innerHTML = 'Secure My Spot';
+            submitBtn.style.opacity = '1';
+            submitBtn.disabled = false;
+        }
+
+        function closeRegModal() {
+            document.getElementById('regModal').style.display = 'none';
+        }
+
+        // Main Site Form submission handling
+        const regForm = document.getElementById('waitlistForm');
+        const successMessage = document.getElementById('successMessage');
+
+        regForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const submitBtn = regForm.querySelector('.submit-btn');
+            submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Processing...';
+            submitBtn.style.opacity = '0.7';
+            submitBtn.disabled = true;
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const discount = document.getElementById('discountCode') ? document.getElementById('discountCode').value : '';
+            const suggestions = document.getElementById('suggestions').value;
+            const timestamp = new Date().toISOString();
+
+            db.ref('pre_registrations').push({
+                name: name,
+                email: email,
+                discountCode: discount,
+                suggestions: suggestions,
+                timestamp: timestamp,
+                status: 'Waiting'
+            }).then(() => {
+                regForm.style.display = 'none';
+                successMessage.style.display = 'block';
+                successMessage.animate([
+                    { transform: 'scale(0.8)', opacity: 0 },
+                    { transform: 'scale(1)', opacity: 1 }
+                ], { duration: 400, easing: 'cubic-bezier(0.175, 0.885, 0.32, 1.275)', fill: 'forwards' });
+            }).catch((err) => {
+                alert("Bir hata oluştu: " + err.message);
+                submitBtn.innerHTML = 'Secure My Spot';
+                submitBtn.style.opacity = '1';
+                submitBtn.disabled = false;
+            });
+        });
+
+        // --- ADMIN FIREBASE LOAD LOGIC ---
+        function loadAdminData() {
+            const tableBody = document.getElementById('preRegTableBody');
+            const totalRegsEl = document.getElementById('totalRegs');
+            const grantedRegsEl = document.getElementById('grantedRegs');
+
+            db.ref('pre_registrations').on('value', (snapshot) => {
+                tableBody.innerHTML = '';
+                let count = 0;
+                let grantedCount = 0;
+
+                if (!snapshot.exists()) {
+                    tableBody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: var(--text-muted); padding: 30px;">Henüz kayıt bulunmamaktadır.</td></tr>';
+                    totalRegsEl.innerText = '0';
+                    if (grantedRegsEl) grantedRegsEl.innerText = '0';
+                    return;
+                }
+
+                snapshot.forEach((childSnapshot) => {
+                    const data = childSnapshot.val();
+                    count++;
+                    if (data.status === 'Granted') grantedCount++;
+
+                    let badgeClass = data.status === 'Granted' ? 'green' : 'yellow';
+                    let actionBtn = data.status === 'Granted' ?
+                        `<button class="btn-small" style="background: rgba(255,255,255,0.1);" onclick="updateRegStatus('${childSnapshot.key}', 'Waiting')">Revoke</button>` :
+                        `<button class="btn-small" onclick="updateRegStatus('${childSnapshot.key}', 'Granted')">Grant Early Access</button>`;
+
+                    tableBody.innerHTML += `
+            <tr>
+              <td>${data.name} ${data.discountCode ? '<br><small style="color:var(--secondary)">Kod: ' + data.discountCode + '</small>' : ''}</td>
+              <td>${data.email}</td>
+              <td><span class="badge ${badgeClass}">${data.status || 'Waiting'}</span></td>
+              <td>${actionBtn}</td>
+            </tr>
+          `;
+                });
+                totalRegsEl.innerText = count.toString();
+                if (grantedRegsEl) grantedRegsEl.innerText = grantedCount.toString();
+            });
+
+            // Load TOS
+            db.ref('settings/tos').on('value', (s) => {
+                if (document.getElementById('adminTosArea')) {
+                    document.getElementById('adminTosArea').value = s.val() || 'Klar AI Beta Kullanım Sözleşmesi...\n\nBu bir demo metnidir, lütfen admin panelinden güncelleyiniz.';
+                }
+            });
+
+            // Load Discount Codes
+            db.ref('discount_codes').on('value', (snapshot) => {
+                db.ref('pre_registrations').once('value', (preRegSnap) => {
+                    const usageCount = {};
+                    if (preRegSnap.exists()) {
+                        preRegSnap.forEach(child => {
+                            const code = child.val().discountCode;
+                            if (code) {
+                                const cleanCode = code.trim().toUpperCase();
+                                usageCount[cleanCode] = (usageCount[cleanCode] || 0) + 1;
+                            }
+                        });
+                    }
+
+                    const dcTable = document.getElementById('discountCodesTableBody');
+                    if (!dcTable) return;
+                    dcTable.innerHTML = '';
+                    if (!snapshot.exists()) {
+                        dcTable.innerHTML = '<tr><td colspan="4" style="text-align: center; color: var(--text-muted); padding: 30px;">Kayıtlı kod bulunamadı.</td></tr>';
+                        return;
+                    }
+                    snapshot.forEach((child) => {
+                        const data = child.val();
+                        const used = usageCount[(data.code || '').trim().toUpperCase()] || 0;
+                        dcTable.innerHTML += `
+              <tr>
+                <td style="font-family: monospace; font-weight: bold; color: var(--secondary);">${data.code}</td>
+                <td>${data.limit}</td>
+                <td>${used}</td>
+                <td><button class="btn-small" style="background: rgba(255,51,102,0.2); color: var(--danger);" onclick="deleteDiscountCode('${child.key}')">Sil</button></td>
+              </tr>
+            `;
+                    });
+                });
+            });
+
+            // Load Feedbacks
+            db.ref('feedbacks').on('value', (snapshot) => {
+                const fbTable = document.getElementById('feedbacksTableBody');
+                if (!fbTable) return;
+                fbTable.innerHTML = '';
+                if (!snapshot.exists()) {
+                    fbTable.innerHTML = '<tr><td colspan="2" style="text-align: center; color: var(--text-muted); padding: 30px;">Henüz geri bildirim bulunmamaktadır.</td></tr>';
+                    return;
+                }
+
+                const feedbacks = [];
+                snapshot.forEach(child => { feedbacks.push(child.val()); });
+                feedbacks.reverse().forEach(fb => {
+                    const dateStr = fb.timestamp ? new Date(fb.timestamp).toLocaleString() : '-';
+                    fbTable.innerHTML += `
+            <tr>
+              <td style="color: var(--text-muted); font-size: 0.9rem; white-space: nowrap;">${dateStr}</td>
+              <td style="max-width: 400px; word-wrap: break-word;">${fb.text}</td>
+            </tr>
+          `;
+                });
+            });
+
+            // Firebase Server Status
+            db.ref('.info/connected').on('value', (snap) => {
+                const statusEl = document.getElementById('firebaseStatus');
+                const latEl = document.getElementById('firebaseLatency');
+                const barEl = document.getElementById('firebaseLatencyBar');
+                const syncEl = document.getElementById('firebaseSyncTime');
+
+                if (snap.val() === true) {
+                    if (statusEl) { statusEl.className = 'badge green'; statusEl.innerText = 'Bağlı (Online)'; }
+                    if (latEl) latEl.innerText = '45 ms';
+                    if (barEl) barEl.style.width = '15%';
+                    if (syncEl) syncEl.innerText = new Date().toLocaleTimeString();
+                } else {
+                    if (statusEl) { statusEl.className = 'badge'; statusEl.style.background = 'rgba(255,51,102,0.2)'; statusEl.style.color = 'var(--danger)'; statusEl.innerText = 'Bağlantı Koptu'; }
+                    if (latEl) { latEl.innerText = 'Hata'; latEl.style.color = 'var(--danger)'; }
+                    if (barEl) { barEl.style.width = '100%'; barEl.style.background = 'var(--danger)'; }
+                }
+            });
+        }
+
+        function updateRegStatus(key, newStatus) {
+            db.ref('pre_registrations/' + key).update({
+                status: newStatus
+            }).catch(err => {
+                alert("Durum güncellenirken hata oluştu: " + err.message);
+            });
+        }
+
+        // --- ADMIN PANEL LOGIC ---
+        function openAdminModal() {
+            document.getElementById('adminModal').style.display = 'flex';
+            document.getElementById('adminError').style.display = 'none';
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').style.display = 'none';
+        }
+
+        // Login Form Submit
+        document.getElementById('adminLoginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const email = document.getElementById('adminEmail').value;
+            const pass = document.getElementById('adminPass').value;
+
+            if (email === 'seyitahmetocal2@gmail.com' && pass === 'Kerem66') {
+                closeAdminModal();
+                document.getElementById('main-site').style.display = 'none';
+                document.getElementById('admin-dashboard').style.display = 'block';
+                document.getElementById('adminEmail').value = '';
+                document.getElementById('adminPass').value = '';
+                window.scrollTo(0, 0);
+                loadAdminData();
+            } else {
+                document.getElementById('adminError').style.display = 'block';
+            }
+        });
+
+        function logoutAdmin() {
+            document.getElementById('admin-dashboard').style.display = 'none';
+            document.getElementById('main-site').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        function notActive() {
+            alert("Bu özellik henüz aktif değil. (Statik önizleme)");
+        }
+
+        // --- EARLY ACCESS LOGIC ---
+        function openEarlyAccessModal() {
+            document.getElementById('earlyAccessModal').style.display = 'flex';
+            document.getElementById('ea-error').style.display = 'none';
+            document.getElementById('ea-email').value = '';
+        }
+
+        function closeEarlyAccessModal() {
+            document.getElementById('earlyAccessModal').style.display = 'none';
+        }
+
+        const eaForm = document.getElementById('earlyAccessForm');
+        if (eaForm) {
+            eaForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const emailInput = document.getElementById('ea-email').value.trim().toLowerCase();
+                const errorMsg = document.getElementById('ea-error');
+                const submitBtn = document.getElementById('ea-submit-btn');
+
+                submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Kontrol Ediliyor...';
+                submitBtn.disabled = true;
+                errorMsg.style.display = 'none';
+
+                db.ref('pre_registrations').orderByChild('email').equalTo(emailInput).once('value', (snapshot) => {
+                    submitBtn.innerHTML = 'Giriş Yap';
+                    submitBtn.disabled = false;
+
+                    if (snapshot.exists() || emailInput === 'seyitahmetocal2@gmail.com') {
+                        let hasAccess = false;
+                        if (emailInput === 'seyitahmetocal2@gmail.com') hasAccess = true;
+                        else {
+                            snapshot.forEach((child) => {
+                                if (child.val().status === 'Granted') hasAccess = true;
+                            });
+                        }
+
+                        if (hasAccess) {
+                            closeEarlyAccessModal();
+                            document.getElementById('main-site').style.display = 'none';
+                            document.getElementById('ai-chatbot-view').style.display = 'flex';
+
+                            // Show TOS and Fetch
+                            document.getElementById('tos-overlay').style.display = 'flex';
+                            db.ref('settings/tos').once('value', s => {
+                                document.getElementById('tos-text-display').innerText = s.val() || 'Klar AI Beta Kullanım Sözleşmesi...\n\nLütfen admin panelinden metni güncelleyiniz.';
+                            });
+
+                            window.scrollTo(0, 0);
+                        } else {
+                            errorMsg.innerText = "Henüz erken erişim hakkınız bulunmuyor veya bekleme listesindesiniz.";
+                            errorMsg.style.display = 'block';
+                        }
+                    } else {
+                        errorMsg.innerText = "Bu e-posta adresiyle bir kayıt bulunamadı.";
+                        errorMsg.style.display = 'block';
+                    }
+                });
+            });
+        }
+
+        function logoutChatbot() {
+            document.getElementById('ai-chatbot-view').style.display = 'none';
+            document.getElementById('main-site').style.display = 'block';
+            document.getElementById('chatWindow').innerHTML = `<div style="align-self: flex-start; background: rgba(255,255,255,0.05); padding: 15px 25px; border-radius: 20px; border-bottom-left-radius: 5px; max-width: 70%; border: 1px solid var(--surface-border); backdrop-filter: blur(10px);"><p>Merhaba! Ben Klar AI. Erken erişim programına hoş geldiniz. Size nasıl yardımcı olabilirim?</p></div>`;
+            window.scrollTo(0, 0);
+        }
+
+        const chatForm = document.getElementById('chatForm');
+        if (chatForm) {
+            chatForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const input = document.getElementById('chatInput');
+                const val = input.value.trim();
+                if (!val) return;
+
+                const chatWindow = document.getElementById('chatWindow');
+
+                // Add user message
+                chatWindow.innerHTML += `
+          <div style="align-self: flex-end; background: var(--primary); padding: 15px 25px; border-radius: 20px; border-bottom-right-radius: 5px; max-width: 70%; color: white;">
+            <p>${val}</p>
+          </div>
+        `;
+                input.value = '';
+                chatWindow.scrollTop = chatWindow.scrollHeight;
+
+                // Simulate AI typing delay
+                setTimeout(() => {
+                    chatWindow.innerHTML += `
+            <div style="align-self: flex-start; background: rgba(255,255,255,0.05); padding: 15px 25px; border-radius: 20px; border-bottom-left-radius: 5px; max-width: 70%; border: 1px solid var(--secondary); backdrop-filter: blur(10px);">
+              <p><strong>[DEMO YANIT]:</strong> Harika bir soru! Sorduğunuz: <em>"${val}"</em> sorusunu anladım. Tam yanıt üretme motorum yakında aktif edilecek!</p>
+            </div>
+          `;
+                    chatWindow.scrollTop = chatWindow.scrollHeight;
+                }, 1000);
+            });
+        }
+
+        // DISCOUNT CODES LOGIC
+        const addDiscountForm = document.getElementById('addDiscountForm');
+        if (addDiscountForm) {
+            addDiscountForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const code = document.getElementById('newDiscountCode').value;
+                const limit = document.getElementById('newDiscountUses').value;
+                db.ref('discount_codes').push({
+                    code: code,
+                    limit: limit
+                }).then(() => {
+                    document.getElementById('newDiscountCode').value = '';
+                    document.getElementById('newDiscountUses').value = '';
+                });
+            });
+        }
+
+        function deleteDiscountCode(key) {
+            db.ref('discount_codes/' + key).remove();
+        }
+
+        function btnFeedback(el, msg) {
+            const originalText = el.innerHTML;
+            el.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${msg}`;
+            el.style.backgroundColor = 'var(--success)';
+            el.style.color = '#000';
+            el.disabled = true;
+            setTimeout(() => {
+                el.innerHTML = originalText;
+                el.style.backgroundColor = '';
+                el.style.color = '';
+                el.disabled = false;
+            }, 2000);
+        }
+
+        function switchTab(tabId, el) {
+            document.querySelectorAll('.admin-tab').forEach(tab => tab.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+
+            document.querySelectorAll('.sidebar-menu a').forEach(a => a.classList.remove('active'));
+            el.classList.add('active');
+
+            if (tabId === 'tab-site-code') {
+                const sourceCode = document.documentElement.outerHTML;
+                document.getElementById('siteCodeArea').value = sourceCode;
+            }
+        }
+
+        function acceptTOS() {
+            document.getElementById('tos-overlay').style.display = 'none';
+            document.getElementById('chatInput').focus();
+        }
+
+        function saveTOS(btnEl) {
+            const text = document.getElementById('adminTosArea').value;
+            db.ref('settings/tos').set(text).then(() => {
+                btnFeedback(btnEl, 'Sözleşme Kaydedildi');
+            });
+        }
+
+        const feedbackForm = document.getElementById('feedbackForm');
+        if (feedbackForm) {
+            feedbackForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const btn = document.getElementById('feedback-submit-btn');
+                btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> İşleniyor...';
+                btn.disabled = true;
+
+                const fbText = document.getElementById('feedbackText').value;
+                db.ref('feedbacks').push({
+                    text: fbText,
+                    timestamp: new Date().toISOString()
+                }).then(() => {
+                    document.getElementById('feedbackModal').style.display = 'none';
+                    document.getElementById('feedbackText').value = '';
+                    btn.innerHTML = 'Gönder';
+                    btn.disabled = false;
+                    alert("Geri bildiriminiz başarıyla iletildi, teşekkür ederiz!");
+                });
+            });
+        }
+    </script>
+
+</body>
+
+</html>
